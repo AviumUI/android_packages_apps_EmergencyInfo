@@ -50,6 +50,8 @@ android_library {
         "androidx.transition_transition",
         "guava",
         "EmergencyGestureAction",
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibSettingsTheme",
     ],
     defaults: ["SettingsLibDefaults"],
 }

@@ -16,7 +16,7 @@
 package com.android.emergency.edit;
 
 import android.app.Activity;
-import android.app.DialogFragment;
+import androidx.fragment.app.DialogFragment;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -28,7 +28,7 @@ import android.widget.Toast;
 
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
-import androidx.preference.PreferenceFragment;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 import androidx.preference.PreferenceGroup;
 
 import com.android.emergency.PreferenceKeys;
@@ -38,14 +38,14 @@ import com.android.emergency.preferences.EmergencyContactsPreference;
 import com.android.emergency.preferences.EmergencyNamePreference;
 import com.android.emergency.util.PreferenceUtils;
 import com.android.internal.annotations.VisibleForTesting;
-import com.android.settingslib.CustomDialogPreference;
-import com.android.settingslib.CustomEditTextPreference;
+import com.android.settingslib.CustomDialogPreferenceCompat;
+import com.android.settingslib.CustomEditTextPreferenceCompat;
 
 import java.util.HashMap;
 import java.util.Map;
 
 /** Fragment for editing emergency info, including medical info and emergency contacts. */
-public class EditInfoFragment extends PreferenceFragment {
+public class EditInfoFragment extends SettingsBasePreferenceFragment {
     private static final String TAG = "EditInfoFragment";
 
     /** Result code for contact picker */
@@ -128,16 +128,16 @@ public class EditInfoFragment extends PreferenceFragment {
     @Override
     public void onDisplayPreferenceDialog(Preference preference) {
         DialogFragment fragment = null;
-        if (preference instanceof CustomEditTextPreference) {
-            fragment = CustomEditTextPreference.CustomPreferenceDialogFragment
+        if (preference instanceof CustomEditTextPreferenceCompat) {
+            fragment = CustomEditTextPreferenceCompat.CustomPreferenceDialogFragment
                     .newInstance(preference.getKey());
-        } else if (preference instanceof CustomDialogPreference) {
+        } else if (preference instanceof CustomDialogPreferenceCompat) {
             fragment = EmergencyNamePreference.EmergencyNamePreferenceDialogFragment
                     .newInstance(preference.getKey());
         }
         if (fragment != null) {
             fragment.setTargetFragment(this, 0);
-            fragment.show(getFragmentManager(), DIALOG_PREFERENCE_TAG);
+            fragment.show(getParentFragmentManager(), DIALOG_PREFERENCE_TAG);
         } else {
             super.onDisplayPreferenceDialog(preference);
         }

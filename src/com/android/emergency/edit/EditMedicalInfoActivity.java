@@ -15,26 +15,28 @@
  */
 package com.android.emergency.edit;
 
-import android.app.Activity;
-import android.app.Fragment;
 import android.os.Bundle;
 
+import androidx.fragment.app.Fragment;
+
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
 /** Activity for editing medical information. */
-public class EditMedicalInfoActivity extends Activity {
+public class EditMedicalInfoActivity extends CollapsingToolbarBaseActivity {
     private EditMedicalInfoFragment mEditInfoFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // We only add a new EditInfoFragment if no fragment is restored.
-        Fragment fragment = getFragmentManager().findFragmentById(android.R.id.content);
+        final int contentFrameId = com.android.settingslib.collapsingtoolbar.R.id.content_frame;
+        Fragment fragment = getSupportFragmentManager().findFragmentById(contentFrameId);
         if (fragment == null) {
             mEditInfoFragment = new EditMedicalInfoFragment();
-            getFragmentManager().beginTransaction()
-                .add(android.R.id.content, mEditInfoFragment)
-                .commit();
+            getSupportFragmentManager().beginTransaction()
+                    .add(contentFrameId, mEditInfoFragment)
+                    .commit();
         } else {
             mEditInfoFragment = (EditMedicalInfoFragment) fragment;
         }

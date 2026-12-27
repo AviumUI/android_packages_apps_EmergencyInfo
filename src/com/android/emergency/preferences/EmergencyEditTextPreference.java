@@ -27,12 +27,12 @@ import android.widget.TextView;
 
 import com.android.emergency.R;
 import com.android.emergency.ReloadablePreferenceInterface;
-import com.android.settingslib.CustomEditTextPreference;
+import com.android.settingslib.CustomEditTextPreferenceCompat;
 
 /**
  * Custom {@link EditTextPreference} that allows us to refresh and update the summary.
  */
-public class EmergencyEditTextPreference extends CustomEditTextPreference
+public class EmergencyEditTextPreference extends CustomEditTextPreferenceCompat
         implements Preference.OnPreferenceChangeListener, ReloadablePreferenceInterface {
 
     private static final int MAX_LINES = 50;

@@ -15,8 +15,8 @@
  */
 package com.android.emergency.preferences;
 
-import android.app.AlertDialog;
-import android.app.Fragment;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -36,14 +36,14 @@ import androidx.preference.DialogPreference;
 import com.android.emergency.CircleFramedDrawable;
 import com.android.emergency.R;
 import com.android.internal.util.UserIcons;
-import com.android.settingslib.CustomDialogPreference;
+import com.android.settingslib.CustomDialogPreferenceCompat;
 
 import java.io.File;
 
 /**
  * Custom {@link DialogPreference} that allows us to editing the user name and photo.
  */
-public class EmergencyNamePreference extends CustomDialogPreference {
+public class EmergencyNamePreference extends CustomDialogPreferenceCompat {
 
     private static final String KEY_AWAITING_RESULT = "awaiting_result";
     private static final String KEY_SAVED_PHOTO = "pending_photo";
@@ -235,9 +235,9 @@ public class EmergencyNamePreference extends CustomDialogPreference {
     public static class EmergencyNamePreferenceDialogFragment extends
             CustomPreferenceDialogFragment {
 
-        public static CustomDialogPreference.CustomPreferenceDialogFragment newInstance(
+        public static CustomDialogPreferenceCompat.CustomPreferenceDialogFragment newInstance(
                 String key) {
-            final CustomDialogPreference.CustomPreferenceDialogFragment
+            final CustomDialogPreferenceCompat.CustomPreferenceDialogFragment
                     fragment = new EmergencyNamePreferenceDialogFragment();
             final Bundle b = new Bundle(1 /* capacity */);
             b.putString(ARG_KEY, key);

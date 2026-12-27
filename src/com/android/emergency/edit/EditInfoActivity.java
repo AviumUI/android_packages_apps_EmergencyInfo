@@ -17,17 +17,16 @@ package com.android.emergency.edit;
 
 import static android.view.WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.app.DialogFragment;
-import android.app.Fragment;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
 import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import androidx.preference.PreferenceFragment;
+import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 import android.util.Pair;
 import android.view.Menu;
@@ -40,6 +39,8 @@ import com.android.emergency.overlay.FeatureFactory;
 import com.android.emergency.util.PreferenceUtils;
 import com.android.emergency.view.ViewInfoActivity;
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.internal.logging.MetricsLogger;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
@@ -48,7 +49,7 @@ import java.util.ArrayList;
 /**
  * Activity for editing emergency information.
  */
-public class EditInfoActivity extends Activity {
+public class EditInfoActivity extends CollapsingToolbarBaseActivity {
     static final String TAG_CLEAR_ALL_DIALOG = "clear_all_dialog";
 
     private EditInfoFragment mEditInfoFragment;
@@ -63,14 +64,17 @@ public class EditInfoActivity extends Activity {
         pm.setComponentEnabledSetting(new ComponentName(this, ViewInfoActivity.class),
                 PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
 
-        getActionBar().setDisplayHomeAsUpEnabled(true);
+        if (getActionBar() != null) {
+            getActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         // We only add a new EditInfoFragment if no fragment is restored.
-        Fragment fragment = getFragmentManager().findFragmentById(android.R.id.content);
+        final int contentFrameId = com.android.settingslib.collapsingtoolbar.R.id.content_frame;
+        Fragment fragment = getSupportFragmentManager().findFragmentById(contentFrameId);
         if (fragment == null) {
             mEditInfoFragment = new EditInfoFragment();
-            getFragmentManager().beginTransaction()
-                .add(android.R.id.content, mEditInfoFragment)
+            getSupportFragmentManager().beginTransaction()
+                .add(contentFrameId, mEditInfoFragment)
                 .commit();
         } else {
             mEditInfoFragment = (EditInfoFragment) fragment;
@@ -107,17 +111,17 @@ public class EditInfoActivity extends Activity {
 
     /** @return The single fragment managed by this activity. */
     @VisibleForTesting
-    public PreferenceFragment getFragment() {
+    public PreferenceFragmentCompat getFragment() {
         return mEditInfoFragment;
     }
 
     private void showClearAllDialog() {
         final ClearAllDialogFragment previousFragment =
-                (ClearAllDialogFragment) getFragmentManager()
+                (ClearAllDialogFragment) getSupportFragmentManager()
                         .findFragmentByTag(EditInfoActivity.TAG_CLEAR_ALL_DIALOG);
         if (previousFragment == null) {
             DialogFragment newFragment = ClearAllDialogFragment.newInstance();
-            newFragment.show(getFragmentManager(), TAG_CLEAR_ALL_DIALOG);
+            newFragment.show(getSupportFragmentManager(), TAG_CLEAR_ALL_DIALOG);
         }
     }
 
@@ -142,7 +146,12 @@ public class EditInfoActivity extends Activity {
 
         @Override
         public Dialog onCreateDialog(Bundle savedInstanceState) {
-            Dialog dialog = new AlertDialog.Builder(getActivity())
+            AlertDialog.Builder builder = SettingsThemeHelper.isExpressiveTheme(getActivity())
+                    ? new AlertDialog.Builder(getActivity(),
+                            com.android.settingslib.widget.theme.R.style
+                                    .Theme_DeviceDefault_AlertDialog_SettingsLib_Expressive)
+                    : new AlertDialog.Builder(getActivity());
+            Dialog dialog = builder
                     .setMessage(R.string.clear_all_message)
                     .setPositiveButton(R.string.clear, new DialogInterface.OnClickListener() {
                         @Override

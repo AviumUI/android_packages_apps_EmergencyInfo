@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Insets;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import androidx.annotation.LayoutRes;
@@ -42,6 +43,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -80,9 +82,35 @@ public class ViewInfoActivity extends FragmentActivity {
     public void setContentView(@LayoutRes int layoutResID) {
         super.setContentView(layoutResID);
         setupTabs();
+        getWindow().setDecorFitsSystemWindows(false);
         Toolbar toolbar = (Toolbar) findViewById(R.id.action_bar);
         setActionBar(toolbar);
-        getActionBar().setDisplayHomeAsUpEnabled(true);
+        if (getActionBar() != null) {
+            getActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        final int toolbarPadTop = toolbar.getPaddingTop();
+        final View viewFlipper = findViewById(R.id.view_flipper);
+        final int flipperPadBottom = viewFlipper != null ? viewFlipper.getPaddingBottom() : 0;
+        final View decorRoot = findViewById(android.R.id.content);
+        if (decorRoot != null) {
+            decorRoot.setOnApplyWindowInsetsListener((v, windowInsets) -> {
+                final Insets sysBars = windowInsets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                toolbar.setPadding(
+                        toolbar.getPaddingLeft(),
+                        toolbarPadTop + sysBars.top,
+                        toolbar.getPaddingRight(),
+                        toolbar.getPaddingBottom());
+                if (viewFlipper != null) {
+                    viewFlipper.setPadding(
+                            sysBars.left,
+                            viewFlipper.getPaddingTop(),
+                            sysBars.right,
+                            flipperPadBottom + sysBars.bottom);
+                }
+                return windowInsets;
+            });
+        }
     }
 
     @Override

@@ -21,7 +21,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.preference.PreferenceFragmentCompat;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 
@@ -35,7 +35,7 @@ import java.util.List;
 /**
  * Fragment that displays personal and medical information.
  */
-public class ViewEmergencyInfoFragment extends PreferenceFragmentCompat {
+public class ViewEmergencyInfoFragment extends SettingsBasePreferenceFragment {
     /** A list with all the preferences. */
     private final List<Preference> mPreferences = new ArrayList<Preference>();
 

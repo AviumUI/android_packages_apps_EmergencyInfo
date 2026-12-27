@@ -19,7 +19,7 @@ import androidx.fragment.app.Fragment;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import androidx.preference.PreferenceFragmentCompat;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 import androidx.preference.PreferenceManager;
 import android.widget.ListView;
 
@@ -30,7 +30,7 @@ import com.android.emergency.preferences.EmergencyContactsPreference;
 /**
  * Fragment that displays emergency contacts.
  */
-public class ViewEmergencyContactsFragment extends PreferenceFragmentCompat {
+public class ViewEmergencyContactsFragment extends SettingsBasePreferenceFragment {
     /** The category that holds the emergency contacts. */
     private EmergencyContactsPreference mEmergencyContactsPreference;
 

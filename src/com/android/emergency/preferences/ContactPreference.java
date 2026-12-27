@@ -45,6 +45,7 @@ import com.android.emergency.CircleFramedDrawable;
 import com.android.emergency.EmergencyContactManager;
 import com.android.emergency.R;
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.internal.logging.MetricsLogger;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
@@ -168,7 +169,11 @@ public class ContactPreference extends Preference {
             return;
         }
         // Create the remove contact dialog
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+        AlertDialog.Builder builder = SettingsThemeHelper.isExpressiveTheme(getContext())
+                ? new AlertDialog.Builder(getContext(),
+                        com.android.settingslib.widget.theme.R.style
+                                .Theme_DeviceDefault_AlertDialog_SettingsLib_Expressive)
+                : new AlertDialog.Builder(getContext());
         builder.setNegativeButton(getContext().getString(R.string.cancel), null);
         builder.setPositiveButton(getContext().getString(R.string.remove),
                 new DialogInterface.OnClickListener() {

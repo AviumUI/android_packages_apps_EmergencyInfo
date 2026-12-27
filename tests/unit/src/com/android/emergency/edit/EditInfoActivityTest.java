@@ -171,7 +171,7 @@ public final class EditInfoActivityTest {
         assertThat(emergencyContactsPreference.getPreferenceCount()).isEqualTo(1);
 
         EditInfoActivity.ClearAllDialogFragment clearAllDialogFragment =
-                (EditInfoActivity.ClearAllDialogFragment) activity.getFragmentManager()
+                (EditInfoActivity.ClearAllDialogFragment) activity.getSupportFragmentManager()
                         .findFragmentByTag(EditInfoActivity.TAG_CLEAR_ALL_DIALOG);
         assertThat(clearAllDialogFragment).isNull();
 
@@ -179,7 +179,7 @@ public final class EditInfoActivityTest {
         onView(withText(R.string.clear_all)).perform(click());
 
         final EditInfoActivity.ClearAllDialogFragment clearAllDialogFragmentAfterwards =
-                (EditInfoActivity.ClearAllDialogFragment) activity.getFragmentManager()
+                (EditInfoActivity.ClearAllDialogFragment) activity.getSupportFragmentManager()
                         .findFragmentByTag(EditInfoActivity.TAG_CLEAR_ALL_DIALOG);
 
         assertThat(clearAllDialogFragmentAfterwards).isNotNull();
